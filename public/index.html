@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLIPPEO — Captura</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>CLIPPEO</span></div>
+      <div id="obs-status" class="status">Conectando…</div>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <h1>Clips automáticos</h1>
+          <p>CLIPPEO vigila a tus creadores, graba sus directos en segundo plano y guarda los mejores momentos.</p>
+        </div>
+        <button id="save-clip" class="primary" disabled hidden>Guardar clip</button>
+      </section>
+      <p id="notice" class="notice" role="status" hidden></p>
+      <section class="auto-panel" aria-labelledby="auto-title">
+        <div>
+          <h2 id="auto-title">Clips automáticos</h2>
+          <p id="auto-status">Cargando…</p>
+          <p id="auto-result" class="auto-result">Todavía no hay análisis.</p>
+        </div>
+        <div class="auto-actions">
+          <label for="auto-threshold">Sensibilidad
+            <select id="auto-threshold">
+              <option value="55">Alta</option>
+              <option value="65" selected>Equilibrada</option>
+              <option value="75">Selectiva</option>
+            </select>
+          </label>
+          <button id="toggle-auto" class="secondary" type="button">Activar detección</button>
+        </div>
+      </section>
+      <div class="columns">
+        <section class="panel" aria-labelledby="creators-title">
+          <div class="section-head"><h2 id="creators-title">Creadores</h2><span id="creator-count" class="count">0</span></div>
+          <p class="hint">Agrega el usuario de Kick de cada creador. CLIPPEO detecta solo cuándo está en vivo.</p>
+          <div id="creators" class="creator-list"></div>
+          <form id="add-creator" class="add-form">
+            <label>Nombre <input name="name" placeholder="Ej. RDJavi" required maxlength="80"></label>
+            <label>Usuario de Kick <input name="slug" placeholder="rdjavi" required pattern="[A-Za-z0-9_-]{2,40}"></label>
+            <button type="submit" class="secondary">Agregar creador</button>
+          </form>
+        </section>
+        <section class="panel" aria-labelledby="clips-title">
+          <div class="section-head"><h2 id="clips-title">Clips guardados</h2><span id="clip-count" class="count">0</span></div>
+          <p class="hint">Los clips se guardan en data/clips/&lt;creador&gt;/.</p>
+          <div id="clips" class="clip-list"></div>
+        </section>
+      </div>
+      <section class="setup" aria-labelledby="setup-title">
+        <div><h2 id="setup-title">Conexión local</h2><p>Este token solo se necesita para la extensión de Chrome opcional o para modificar datos desde otras herramientas.</p></div>
+        <div class="token-row"><code id="token">Cargando…</code><button id="copy-token" class="secondary" type="button">Copiar token</button></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+[Unit]
+Description=CLIPPEO - clips automaticos de directos de Kick
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=@APP_DIR@
+ExecStart=@NODE@ server.js
+Restart=on-failure
+RestartSec=5
+Environment=PATH=@PATH@
+EnvironmentFile=-%h/.config/clippeo/env
+KillSignal=SIGINT
+TimeoutStopSec=20
+
+[Install]
+WantedBy=default.target

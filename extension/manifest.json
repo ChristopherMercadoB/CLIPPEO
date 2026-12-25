@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "CLIPPEO · Kick a OBS",
+  "version": "0.1.0",
+  "description": "Activa el creador en CLIPPEO cuando abres su canal de Kick.",
+  "permissions": ["tabs", "storage"],
+  "host_permissions": ["http://127.0.0.1:4173/*", "https://kick.com/*", "https://www.kick.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "CLIPPEO" }
+}
