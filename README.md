@@ -2,6 +2,8 @@
 
 Servicio en segundo plano que vigila a tus creadores de Kick, graba sus directos y guarda clips de **2 a 5 minutos** cuando detecta un momento fuerte. No necesita OBS, navegador ni ventanas abiertas.
 
+> ¿Eres un asistente de IA? Lee [AGENTS.md](AGENTS.md) para entender la arquitectura y explicar el proyecto.
+
 ## Contenido
 
 - [Requisitos](#requisitos)
